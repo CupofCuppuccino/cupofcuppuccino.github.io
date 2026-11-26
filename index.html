@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Awesome Space</title>
+    <style>
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 动态渐变背景 */
+        body {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #0f0c29);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* 防止背景溢出 */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 炫彩毛玻璃卡片 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            animation: floatUp 1s ease-out;
+        }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 霓虹发光文字 */
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffff, #ff00cc);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 5s linear infinite;
+        }
+
+        @keyframes textGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* 互动按钮 */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cyber-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+        }
+
+        /* 背景漂浮粒子装饰 (纯CSS实现) */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffff;
+            opacity: 0.6;
+            animation: float 10s infinite;
+        }
+
+        .p1 { width: 10px; height: 10px; left: 10%; top: 80%; animation-duration: 12s; }
+        .p2 { width: 6px; height: 6px; left: 30%; top: 40%; animation-duration: 15s; background: #ff00cc; box-shadow: 0 0 10px #ff00cc; }
+        .p3 { width: 14px; height: 14px; left: 80%; top: 70%; animation-duration: 18s; }
+        .p4 { width: 8px; height: 8px; left: 60%; top: 20%; animation-duration: 10s; background: #3333ff; box-shadow: 0 0 10px #3333ff; }
+        .p5 { width: 5px; height: 5px; left: 90%; top: 30%; animation-duration: 14s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); opacity: 0.6; }
+            50% { transform: translateY(-200px) translateX(50px); opacity: 1; }
+            100% { transform: translateY(-400px) translateX(-30px); opacity: 0; }
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .btn-group { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景漂浮粒子 -->
+    <div class="particles">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+    </div>
+
+    <!-- 主卡片 -->
+    <div class="glass-card">
+        <!-- 将下面的文字换成你的名字或项目名 -->
+        <h1>Welcome to My Space</h1>
+        
+        <!-- 这里写一句你的签名或slogan -->
+        <h2>Developer & Creator</h2>
+
+        <!-- 按钮链接 (把 href="#" 换成你自己的 Github 或 社交链接) -->
+        <div class="btn-group">
+            <a href="#" class="cyber-btn btn-primary" target="_blank">My GitHub</a>
+            <a href="#" class="cyber-btn btn-secondary" target="_blank">Contact Me</a>
+        </div>
+    </div>
+
+</body>
+</html>
